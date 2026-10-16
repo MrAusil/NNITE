@@ -875,7 +875,7 @@ export function NiteApp() {
   }, []);
 
   return (
-    <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-panel text-foreground">
+    <div className="relative flex h-dvh min-h-[480px] w-full flex-col overflow-hidden bg-panel text-foreground">
       <TitleBar />
       <Ribbon />
       <div className="flex min-h-0 flex-1">

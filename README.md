@@ -884,3 +884,31 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+Use Node.js 22 or newer. Bun is the supported package installer for this
+repository because its committed lockfile is `bun.lock`.
+
+## Production deployment
+
+This repository is configured to build as a TanStack Start application for
+Cloudflare Workers. Install dependencies with Bun so the committed `bun.lock`
+is used, then build and deploy from the project root:
+
+```sh
+bun install --frozen-lockfile
+bun run build
+bun run deploy
+```
+
+Nitro defaults to its Cloudflare Worker preset in this repository's Lovable
+Vite configuration, and emits the Worker entry point and static asset mapping
+for deployment. NITE uses TanStack Start server functions, so it must run on a
+server-capable target rather than as a static-only SPA. If deploying through
+Lovable, use Lovable's Deploy action so its generated target configuration and
+secrets are applied. Use `bun run preview` to preview the generated Worker
+locally after building.
+
+The AI writing assistant is optional. When it is deployed without the
+`LOVABLE_API_KEY` server secret, editing, saving, importing and exporting
+documents still work; assistant requests return an actionable configuration
+error. Add the key as a Worker secret if the assistant is needed.

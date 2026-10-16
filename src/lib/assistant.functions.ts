@@ -24,10 +24,10 @@ const Input = z.object({
 });
 
 export const runAssistant = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => Input.parse(input))
+  .validator((input: unknown) => Input.parse(input))
   .handler(async ({ data }) => {
     const key = process.env.LOVABLE_API_KEY;
-    if (!key) throw new Error("AI is not configured for this workspace.");
+    if (!key) throw new Error("AI writing tools are not configured for this deployment.");
 
     const gateway = createLovableAiGatewayProvider(key);
     const { text } = await generateText({
